@@ -66,11 +66,25 @@
       <button class="btn bg-blue-600 text-white" onclick="login()" data-k="login"></button>
       <p id="lErr" class="text-red-600 text-sm md:col-span-3"></p>
     </div>
+
     <div id="panel" class="hidden space-y-5">
-      <div class="flex flex-wrap justify-between gap-2">
+      <div class="flex justify-between">
         <button class="btn bg-slate-200" onclick="logout()" data-k="logout"></button>
-        <label class="btn bg-emerald-600 text-white cursor-pointer"><span data-k="imp"></span><input type="file" accept=".csv" class="hidden" onchange="imp(event)"></label>
       </div>
+
+      <div class="card p-3 space-y-3 bg-slate-50">
+        <h3 class="font-semibold" data-k="src"></h3>
+        <div class="grid md:grid-cols-3 gap-2">
+          <input id="shUrl" class="inp md:col-span-2" data-ph="sheetUrl">
+          <button class="btn bg-indigo-600 text-white" onclick="loadSheet()" data-k="loadSheet"></button>
+        </div>
+        <div class="flex flex-wrap gap-2 items-center">
+          <label class="btn bg-emerald-600 text-white cursor-pointer"><span data-k="upCsv"></span><input type="file" accept=".csv" class="hidden" onchange="imp(event)"></label>
+          <span id="srcMsg" class="text-sm text-slate-600"></span>
+        </div>
+        <p class="text-xs text-slate-500" data-k="srcHint"></p>
+      </div>
+
       <div class="space-y-2">
         <h3 class="font-semibold" data-k="add"></h3>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
@@ -95,6 +109,7 @@
           <span id="fMsg" class="text-sm text-slate-600"></span>
         </div>
       </div>
+
       <div class="space-y-2">
         <h3 class="font-semibold" data-k="list"></h3>
         <input id="aQ" class="inp md:w-1/3" oninput="pg=0;renderList()" data-ph="search">
@@ -103,6 +118,7 @@
           <button class="btn bg-slate-200" onclick="pgo(-1)">‹</button><span id="pgI"></span><button class="btn bg-slate-200" onclick="pgo(1)">›</button>
         </div>
       </div>
+
       <div><h3 class="font-semibold" data-k="reps"></h3><ul id="reps" class="text-sm list-disc pl-5"></ul></div>
     </div>
   </section>
@@ -121,40 +137,42 @@ total:['Total lights','මුළු වීදි ලාම්පු'],active:['A
 area:['Area','වසම'],tot:['Total','මුළු'],ina:['Inactive','අක්‍රිය'],view:['View on map','සිතියමේ බලන්න'],
 admin:['Admin panel','පරිපාලක පුවරුව'],user:['Username','පරිශීලක නාමය'],pass:['Password','මුරපදය'],
 login:['Login','ඇතුල් වන්න'],logout:['Logout','ඉවත් වන්න'],bad:['Invalid username or password','පරිශීලක නාමය හෝ මුරපදය වැරදියි'],
+src:['Data source','දත්ත මූලාශ්‍රය'],sheetUrl:['Paste Google Sheet link','Google Sheet link එක මෙහි දාන්න'],
+loadSheet:['Load from Google Sheet','Google Sheet එකෙන් load කරන්න'],upCsv:['Upload CSV file','CSV file upload කරන්න'],
+srcHint:['The Google Sheet must be shared as "Anyone with the link - Viewer". If it cannot load, upload the CSV instead.','Google Sheet එක "Anyone with the link - Viewer" ලෙස share කර තිබිය යුතුයි. Load නොවුණොත් CSV upload කරන්න.'],
+badUrl:['Invalid Google Sheet link','Google Sheet link එක වැරදියි'],loading:['Loading...','පූරණය වෙමින්...'],
+sheetErr:['Could not load. Check the sharing settings or upload the CSV.','Load කළ නොහැක. Share settings බලන්න හෝ CSV upload කරන්න.'],
 add:['Add / edit street light','වීදි ලාම්පුවක් එක් කරන්න / සංස්කරණය'],gps:['Use my GPS','මගේ GPS ස්ථානය'],
 save:['Save','සුරකින්න'],clear:['Clear','ඉවත් කරන්න'],req:['Road and valid GPS are required','මාර්ගය සහ GPS අවශ්‍යයි'],ok:['Saved','සුරකින ලදී'],
 gpsErr:['GPS unavailable','GPS ලබාගත නොහැක'],
-list:['All street lights','සියලු වීදි ලාම්පු'],imp:['Import CSV','CSV ආයාත කරන්න'],imported:['rows imported','පේළි ආයාත විය'],noRows:['No valid rows found','වලංගු පේළි නැත'],
+list:['All street lights','සියලු වීදි ලාම්පු'],imp:['Import CSV','CSV ආයාත කරන්න'],imported:['rows loaded','පේළි load විය'],noRows:['No valid rows found','වලංගු පේළි නැත'],
 newArea:['or new area','හෝ නව වසම'],road:['Road name','මාර්ගයේ නම'],lat:['Latitude','අක්ෂාංශ'],lng:['Longitude','දේශාංශ'],
-tower:['Tower no.','කණු අංකය'],phone:['Phone','දුරකථන අංකය'],rem:['Remarks','විශේෂ සටහන්'],photo:['Photo URL','ඡායාරූප URL'],last:['Last maintenance','අවසන් නඩත්තුව'],
+tower:['Tower no.','කණු අංකය'],phone:['Phone','දුරකථන අංකය'],rem:['Remarks','විශේෂ සටහන්'],photo:['Photo URL','ඡායාරූප URL'],
+last:['Last maintenance','අවසන් නඩත්තුව'],bulb:['Bulb','බල්බය'],
 reps:['Public reports','මහජන පැමිණිලි'],rep:['Report broken light','දෝෂයක් වාර්තා කරන්න'],yourPh:['Your phone','ඔබේ දුරකථන අංකය'],
 issue:['Describe the issue','ගැටලුව විස්තර කරන්න'],submit:['Submit','යොමු කරන්න'],sent:['Sent to Sabha officers','ප්‍රාදේශීය සභාවට යොමු කළා'],
 fix:['Mark repaired','අලුත්වැඩියා කළා'],edit:['Edit','සංස්කරණය'],del:['Delete','මකන්න'],conf:['Confirm?','තහවුරු කරන්න'],
 dir:['Get directions','දිශානති ලබාගන්න'],legend:['Legend','වර්ණ සටහන'],other:['Other areas','අනෙකුත් වසම්'],nonw:['Non-working / faulty','අක්‍රිය / දෝෂ සහිත']
 };
-const AR={'ඔබ්බේගොඩ':'#3B82F6','තැරෑල':'#10B981','මකුල්ල':'#8B5CF6','ඇල්පිටිය':'#F97316'};
+const OB='ඔබ්බේගොඩ',TH='තැරෑල',MK='මකුල්ල',AL='ඇල්පිටිය';
+const AR={[OB]:'#3B82F6',[TH]:'#10B981',[MK]:'#8B5CF6',[AL]:'#F97316'};
 const OTHER='#14B8A6';
 const ST={OK:['හොඳ තත්ත්වයේ පවතී','Working'],RUST:['මලකඩ කා ඇත','Rusted'],BULB:['බල්බය වැඩ නැත','Bulb not working'],SWITCH:['ස්විචය වැඩ නැත','Switch fault'],LEAK:['වයර් වලින් විදුලිය කාන්දුවේ','Wire leak']};
-const OB='ඔබ්බේගොඩ',TH='තැරෑල',MK='මකුල්ල';
 const RD={a:'මාරි අරාව - මොනරාගල',b:'ඔබ්බේගොඩ - මැදගම මාර්ගය',c:'තැරෑල පාර - ඔබ්බේගොඩ-මැදගම මාර්ගය',e:'මකුල්ල මාරි අරාව - මොනරාගල'};
-// Sample seed rows: [id, last maintenance, area, road key, bulb, lat, lng, status, tower, phone, remarks]
+// Fallback sample rows used only if no data.csv and no Google Sheet / CSV is loaded
 const SEED=[
 ['202ad3f1','2026-06-26',OB,'a','LED',6.913668,81.345554,'OK','1','0775531897',''],
 ['20996f45','2026-08-10',OB,'b','LED',6.923865,81.353041,'BULB','','0767134349','බල්බය වැඩ නොකරයි'],
-['9a5a4f47','2026-08-10',OB,'b','LED',6.923594,81.355748,'BULB','','0769379917',''],
 ['e1a0170d','2026-08-10',OB,'b','LED',6.922119,81.351519,'OK','12','0771638478',''],
 ['84f68b77','2026-08-12',TH,'c','LED',6.970389,81.324471,'BULB','247','0777393697',''],
-['5cc440c8','2026-08-12',TH,'c','LED',6.967982,81.325682,'BULB','245','','පන්සල ඇතුළේ ඇත'],
 ['458aa0d5','2026-08-12',TH,'c','LED',6.976795,81.320009,'OK','253','0775904287',''],
 ['58482828','2026-08-14',TH,'c','LED',6.941460,81.339256,'SWITCH','','','බල්බය හා ස්විචය වැඩ නැත'],
-['1d0ac71f','2026-08-14',TH,'c','LED',6.931879,81.341743,'LEAK','','0775786339',''],
 ['4677dd96','2026-09-15',MK,'e','LED',6.975072,81.372107,'BULB','','',''],
-['d166f7ec','2026-09-15',MK,'e','LED',6.979508,81.372903,'BULB','','0704622687',''],
-['396c9d12','2026-10-06',MK,'e','LED',6.985454,81.381874,'OK','552','',''],
-['f530f640','2026-10-06',MK,'e','CFL',6.984849,81.380837,'BULB','','0703477895','']
+['396c9d12','2026-10-06',MK,'e','LED',6.985454,81.381874,'OK','552','','']
 ];
 let D=SEED.map(r=>({id:r[0],maint:r[1],area:r[2],road:RD[r[3]],bulb:r[4],lat:r[5],lng:r[6],st:r[7],tower:r[8],phone:r[9],rem:r[10],photo:''}));
 let lang='si',map,layer,sel=null,editId=null,pg=0,reports=[];
+const SHEET_KEY='mps_sheet_url';
 const $=id=>document.getElementById(id);
 const T=k=>K[k][lang==='si'?1:0];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -164,6 +182,7 @@ const colOf=p=>isOK(p)?(AR[p.area]||OTHER):'#EF4444';
 const today=()=>new Date().toISOString().slice(0,10);
 const newId=()=>Math.random().toString(16).slice(2,10);
 
+/* ---------- Language ---------- */
 function applyLang(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-k]').forEach(e=>e.textContent=T(e.dataset.k));
@@ -188,6 +207,8 @@ function buildSel(){
   $('fSt').innerHTML=Object.keys(ST).map(k=>`<option value="${k}">${ST[k][lang==='si'?0:1]}</option>`).join('');
   $('fSt').value=sv;
 }
+
+/* ---------- Map ---------- */
 function filt(){
   const a=$('flA').value,s=$('flS').value,q=$('flQ').value.trim().toLowerCase();
   return D.filter(p=>(!a||p.area===a)&&(!s||(s==='ok')===isOK(p))&&(!q||[p.id,p.tower,p.road].join(' ').toLowerCase().includes(q)));
@@ -211,7 +232,7 @@ function showCard(p){
     <div><b>ID</b> ${esc(p.id)} · <b>${T('tower')}</b> ${esc(p.tower||'—')}</div>
     <div><b>${T('area')}</b> ${esc(p.area)}</div>
     <div><b>${T('road')}</b> ${esc(p.road)}</div>
-    <div><b>${T('bulb')||'Bulb'}</b> ${esc(p.bulb)}</div>
+    <div><b>${T('bulb')}</b> ${esc(p.bulb)}</div>
     <div><b>${T('rem')}</b> ${esc(p.rem||'—')}</div>
     <div><b>${T('last')}</b> ${esc(p.maint)}</div>
     <div class="flex flex-wrap gap-2 pt-2">
@@ -228,6 +249,7 @@ function showCard(p){
   </div>
   ${p.photo?`<img src="${esc(p.photo)}" class="w-40 h-32 object-cover rounded-lg" onerror="this.remove()">`:''}
   </div>`;
+  c.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function sendRep(){
   const issue=$('rIssue').value.trim();
@@ -239,6 +261,8 @@ function sendRep(){
 function renderReps(){
   $('reps').innerHTML=reports.map(r=>`<li>${esc(r.date)} · ${esc(r.pole)} · ${esc(r.phone)} — ${esc(r.issue)}</li>`).join('')||'<li>—</li>';
 }
+
+/* ---------- Analytics ---------- */
 function kpi(){
   const t=D.length,a=D.filter(isOK).length,i=t-a,p=t?Math.round(a/t*100):0;
   $('kpi').innerHTML=[[T('total'),t,'text-slate-800'],[T('active'),a,'text-emerald-600'],[T('inactive'),i,'text-red-600'],[T('pct'),p+'%','text-blue-600']]
@@ -267,7 +291,7 @@ function exportCSV(){
     .concat(D.map(p=>[p.id,p.area,p.road,p.bulb,p.lat,p.lng,stLabel(p),p.tower,p.phone,p.rem,p.maint])),'street_lights.csv');
 }
 
-/* Admin */
+/* ---------- Admin ---------- */
 function login(){
   if($('u').value==='admin'&&$('pw').value==='123456'){
     $('login').classList.add('hidden');$('panel').classList.remove('hidden');$('lErr').textContent='';renderList();
@@ -312,43 +336,96 @@ function renderList(){
   $('list').innerHTML=listRows.slice(pg*per,pg*per+per).map(p=>`<tr class="border-t">
     <td class="p-2 font-mono text-xs">${esc(p.id)}</td><td class="p-2">${esc(p.tower)}</td><td class="p-2">${esc(p.area)}</td>
     <td class="p-2 text-xs">${esc(p.road)}</td><td class="p-2"><span class="tag" style="background:${colOf(p)}">${esc(stLabel(p))}</span></td>
-    <td class="p-2 whitespace-nowrap space-x-1">${!isOK(p)?`<button class="btn bg-emerald-600 text-white text-xs" onclick="fix('${p.id}')">${T('fix')}</button>`:''}
-    <button class="btn bg-slate-200 text-xs" onclick="edit('${p.id}')">${T('edit')}</button>
-    <button class="btn bg-red-100 text-red-700 text-xs" onclick="del(this,'${p.id}')">${T('del')}</button></td></tr>`).join('');
+    <td class="p-2 whitespace-nowrap space-x-1">${!isOK(p)?`<button class="btn bg-emerald-600 text-white text-xs" onclick="fix('${esc(p.id)}')">${T('fix')}</button>`:''}
+    <button class="btn bg-slate-200 text-xs" onclick="edit('${esc(p.id)}')">${T('edit')}</button>
+    <button class="btn bg-red-100 text-red-700 text-xs" onclick="del(this,'${esc(p.id)}')">${T('del')}</button></td></tr>`).join('');
   $('pgI').textContent=`${pg+1} / ${n}`;
 }
 function pgo(d){pg+=d;renderList();}
 
-/* CSV import (download the Google Sheet as CSV, then import here) */
+/* ---------- Data loading: Google Sheet link / CSV upload ---------- */
 function parseLine(l){
   const out=[];let c='',q=false;
   for(const ch of l){if(ch==='"')q=!q;else if(ch===','&&!q){out.push(c.trim());c='';}else c+=ch;}
   out.push(c.trim());return out;
 }
-function detect(s){
-  s=s||'';
-  return s.includes('බල්බ')?'BULB':s.includes('ස්විච')?'SWITCH':s.includes('වයර්')?'LEAK':s.includes('මලකඩ')?'RUST':null;
+const normH=s=>s.replace(/\uFEFF/g,'').trim().toLowerCase().replace(/\s+/g,'_');
+const normArea=s=>{
+  s=(s||'').trim();
+  if(!s)return 'Other';
+  if(s.includes('ඔබ'))return OB;
+  if(s.includes('තැර'))return TH;
+  if(s.includes('මකුල'))return MK;
+  if(s.includes('ඇල්')||s.includes('අල්'))return AL;
+  return s;
+};
+const det=s=>{s=s||'';return s.includes('බල්බ')?'BULB':s.includes('ස්විච')?'SWITCH':s.includes('වයර්')?'LEAK':s.includes('මලකඩ')?'RUST':null;};
+function parseCSV(text){
+  const rows=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(x=>x.trim()).map(parseLine);
+  if(rows.length<2)return [];
+  const h=rows.shift().map(normH);
+  const g=(row,...ns)=>{for(const n of ns){const i=h.indexOf(n);if(i>=0&&row[i])return row[i].trim();}return '';};
+  const out=[];
+  rows.forEach(row=>{
+    const [lat,lng]=g(row,'gps_location').split(',').map(x=>parseFloat(x));
+    if(isNaN(lat)||isNaN(lng))return;
+    const pc=g(row,'pole_condition'),rm=g(row,'remarks');
+    // A real fault in either column wins over "rusted" (rusted lights still work)
+    const a=det(pc),b=det(rm);
+    const st=(a&&a!=='RUST')?a:(b&&b!=='RUST')?b:(a||b||'OK');
+    out.push({
+      id:g(row,'id')||newId(),
+      area:normArea(g(row,'e_area')||g(row,'area')),
+      road:g(row,'road_name'),
+      bulb:g(row,'bulb_type')||'LED',
+      lat,lng,st,
+      tower:g(row,'tower_number'),
+      phone:g(row,'phone_number'),
+      rem:rm,
+      photo:g(row,'photo'),
+      maint:g(row,'last_maintenance_date','last_maintenance')||today()
+    });
+  });
+  return out;
+}
+function setData(out){D=out;buildSel();refresh();$('srcMsg').textContent=out.length+' '+T('imported');}
+function sheetId(u){const m=(u||'').match(/\/d\/([a-zA-Z0-9-_]+)/);return m?m[1]:null;}
+async function fetchSheet(u){
+  const id=sheetId(u);if(!id)throw new Error('url');
+  const res=await fetch(`https://docs.google.com/spreadsheets/d/${id}/export?format=csv`);
+  if(!res.ok)throw new Error('http');
+  const out=parseCSV(await res.text());
+  if(!out.length)throw new Error('empty');
+  return out;
+}
+async function loadSheet(){
+  const u=$('shUrl').value.trim();
+  if(!sheetId(u)){$('srcMsg').textContent=T('badUrl');return;}
+  $('srcMsg').textContent=T('loading');
+  try{
+    const out=await fetchSheet(u);
+    try{localStorage.setItem(SHEET_KEY,u);}catch(e){}
+    setData(out);
+  }catch(e){$('srcMsg').textContent=T('sheetErr');}
 }
 function imp(e){
   const f=e.target.files[0];if(!f)return;
   const r=new FileReader();
   r.onload=()=>{
-    const rows=r.result.split(/\r?\n/).filter(x=>x.trim()).map(parseLine);
-    const h=rows.shift().map(x=>x.toLowerCase());
-    const g=(row,...ns)=>{for(const n of ns){const i=h.indexOf(n);if(i>=0)return row[i]||'';}return '';};
-    const out=[];
-    rows.forEach(row=>{
-      const [lat,lng]=g(row,'gps_location').split(',').map(x=>parseFloat(x));
-      if(isNaN(lat)||isNaN(lng))return;
-      const pc=g(row,'pole_condition'),rm=g(row,'remarks');
-      out.push({id:g(row,'id')||newId(),area:g(row,'area','e_area'),road:g(row,'road_name'),bulb:g(row,'bulb_type')||'LED',
-        lat,lng,st:detect(pc)||detect(rm)||'OK',tower:g(row,'tower_number'),phone:g(row,'phone_number'),rem:rm,photo:g(row,'photo'),
-        maint:g(row,'last_maintenance')||today()});
-    });
-    if(out.length){D=out;buildSel();refresh();$('fMsg').textContent=out.length+' '+T('imported');}
-    else $('fMsg').textContent=T('noRows');
+    const out=parseCSV(r.result);
+    if(out.length)setData(out);
+    else $('srcMsg').textContent=T('noRows');
   };
   r.readAsText(f);
+}
+async function loadData(){
+  let saved='';try{saved=localStorage.getItem(SHEET_KEY)||'';}catch(e){}
+  if(saved){$('shUrl').value=saved;try{setData(await fetchSheet(saved));return;}catch(e){}}
+  try{
+    const res=await fetch('data.csv?v='+Date.now());
+    if(res.ok){const out=parseCSV(await res.text());if(out.length){setData(out);return;}}
+  }catch(e){}
+  buildSel();refresh();
 }
 
 function refresh(fit=true){draw(fit);kpi();areaT();renderList();renderReps();}
@@ -358,6 +435,7 @@ function init(){
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
   layer=L.layerGroup().addTo(map);
   applyLang();
+  loadData();
 }
 init();
 </script>
